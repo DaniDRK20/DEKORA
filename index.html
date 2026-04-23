@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DEKORA — Home & Living</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#C9973A;--cream:#FAF8F4;--dark:#1C1A17;--text:#3D3A34;--muted:#8A8070;--border:#E5E0D6}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text)}
+
+/* ── NAV ── */
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;border:2px solid var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.logo-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--dark);letter-spacing:0.03em}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-top:-2px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none;letter-spacing:0.02em;transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.cart-btn{position:relative;cursor:pointer;background:none;border:none;padding:4px;flex-shrink:0}
+.cart-btn svg{width:22px;height:22px;stroke:var(--dark);fill:none;stroke-width:1.5}
+.cart-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:var(--gold);border-radius:50%;font-size:9px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:500}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--dark);border-radius:2px;transition:all 0.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile menu */
+.mobile-menu{display:none;position:fixed;top:69px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);z-index:99;padding:20px 24px 28px;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,0.07)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:16px;color:var(--text);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--border);transition:color 0.2s}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* ── HERO ── */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:420px;overflow:hidden}
+.hero-text{padding:60px 50px;display:flex;flex-direction:column;justify-content:center;background:#fff}
+.hero-eyebrow{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:500}
+.hero-title{font-family:'Playfair Display',serif;font-size:42px;font-weight:600;color:var(--dark);line-height:1.15;margin-bottom:16px}
+.hero-desc{font-size:14px;color:var(--muted);line-height:1.7;max-width:320px;margin-bottom:32px}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#fff;padding:13px 28px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:background 0.2s;align-self:flex-start}
+.hero-cta:hover{background:#B8872E}
+.hero-cta svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2}
+.hero-img{overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ── CATALOG ── */
+.section{padding:56px 40px}
+.section-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.section-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--dark)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{padding:8px 18px;border-radius:100px;border:1px solid var(--border);background:transparent;font-size:13px;color:var(--muted);cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.filter-btn.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+.filter-btn:hover:not(.active){border-color:var(--gold);color:var(--gold)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);transition:transform 0.2s,box-shadow 0.2s}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.08)}
+.product-img{aspect-ratio:4/3;position:relative;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease}
+.product-card:hover .product-img img{transform:scale(1.05)}
+.product-tag{position:absolute;top:12px;left:12px;padding:4px 10px;background:var(--dark);color:#fff;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;border-radius:4px;z-index:1}
+.product-tag.new{background:var(--gold)}
+.product-info{padding:16px}
+.product-category{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
+.product-name{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:10px;line-height:1.4}
+.product-price{font-family:'Playfair Display',serif;font-size:18px;color:var(--dark);font-weight:600;margin-bottom:14px}
+.product-price span{font-size:12px;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400}
+.product-actions{display:flex;gap:8px}
+.btn-detail{flex:1;padding:9px 12px;border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--text);background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.btn-detail:hover{border-color:var(--gold);color:var(--gold)}
+.btn-cart{width:36px;height:36px;border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;background:transparent;cursor:pointer;transition:all 0.2s;flex-shrink:0}
+.btn-cart:hover{background:var(--gold);border-color:var(--gold)}
+.btn-cart:hover svg{stroke:#fff}
+.btn-cart svg{width:15px;height:15px;stroke:var(--text);fill:none;stroke-width:1.8;transition:stroke 0.2s}
+
+/* ── FEATURES ── */
+.features{background:#fff;border-top:1px solid var(--border);padding:36px 40px}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.feature{display:flex;align-items:flex-start;gap:14px}
+.feature-icon{width:40px;height:40px;border-radius:10px;background:rgba(201,151,58,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feature-icon svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.feature-title{font-size:13px;font-weight:500;color:var(--dark);margin-bottom:3px}
+.feature-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── CONTACT ── */
+.contact-section{padding:72px 40px;background:var(--cream);border-top:1px solid var(--border)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;max-width:960px;margin:0 auto;align-items:start}
+.contact-label{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px}
+.contact-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:var(--dark);line-height:1.2;margin-bottom:20px}
+.contact-desc{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:32px}
+.contact-detail{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.contact-detail-icon{width:36px;height:36px;border-radius:8px;background:rgba(201,151,58,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-detail-icon svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.contact-detail-label{font-size:11px;color:var(--muted);margin-bottom:2px;text-transform:uppercase;letter-spacing:0.08em}
+.contact-detail-value{font-size:14px;color:var(--dark);font-weight:500}
+.contact-form{background:#fff;border-radius:16px;border:1px solid var(--border);padding:32px}
+.form-row{margin-bottom:18px}
+.form-row label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:0.04em}
+.form-row input,.form-row textarea,.form-row select{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;color:var(--dark);font-family:'DM Sans',sans-serif;background:#fff;outline:none;transition:border-color 0.2s}
+.form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--gold)}
+.form-row textarea{resize:vertical;min-height:110px}
+.form-row-half{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn-submit{width:100%;padding:13px;background:var(--gold);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background 0.2s;margin-top:4px}
+.btn-submit:hover{background:#B8872E}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:#fff}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding:56px 40px 40px}
+.footer-logo-text{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;letter-spacing:0.03em;margin-bottom:4px}
+.footer-logo-sub{font-size:10px;color:#8A8070;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px}
+.footer-brand p{font-size:13px;color:#9A9080;line-height:1.7;max-width:240px;margin-bottom:24px}
+.footer-social{display:flex;gap:10px}
+.social-btn{width:34px;height:34px;border-radius:8px;border:1px solid #2E2C28;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.2s,background 0.2s}
+.social-btn:hover{border-color:var(--gold);background:rgba(201,151,58,0.1)}
+.social-btn svg{width:15px;height:15px;stroke:#9A9080;fill:none;stroke-width:1.5;transition:stroke 0.2s}
+.social-btn:hover svg{stroke:var(--gold)}
+.footer-col h4{font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#9A9080;margin-bottom:18px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{font-size:13px;color:#C8C0B4;text-decoration:none;transition:color 0.2s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid #2E2C28;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:12px;color:#5A5548}
+.footer-bottom-links{display:flex;gap:24px}
+.footer-bottom-links a{font-size:12px;color:#5A5548;text-decoration:none;transition:color 0.2s}
+.footer-bottom-links a:hover{color:#9A9080}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--dark);color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999;pointer-events:none;max-width:calc(100vw - 48px)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ══════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+══════════════════════════════════════ */
+
+/* ── Tablet landscape (≤1024px) ── */
+@media(max-width:1024px){
+  nav{padding:16px 24px}
+  .hero-text{padding:48px 36px}
+  .hero-title{font-size:34px}
+  .product-grid{grid-template-columns:repeat(3,1fr)}
+  .section{padding:44px 24px}
+  .features{padding:32px 24px}
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-section{padding:56px 24px}
+  .footer-main{grid-template-columns:1fr 1fr;gap:36px;padding:40px 24px 32px}
+  .footer-bottom{padding:16px 24px}
+}
+
+/* ── Tablet portrait (≤768px) ── */
+@media(max-width:768px){
+  /* Nav */
+  .nav-links{display:none}
+  .hamburger{display:flex}
+
+  /* Hero — stack vertically */
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-img{height:260px;order:-1}
+  .hero-text{padding:36px 24px}
+  .hero-title{font-size:30px}
+  .hero-desc{max-width:100%}
+
+  /* Catalog */
+  .section{padding:36px 20px}
+  .section-header{flex-direction:column;align-items:flex-start;gap:14px}
+  .product-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+
+  /* Features */
+  .features{padding:28px 20px}
+  .features-grid{grid-template-columns:1fr 1fr;gap:18px}
+
+  /* Contact */
+  .contact-section{padding:44px 20px}
+  .contact-inner{grid-template-columns:1fr;gap:36px}
+  .contact-title{font-size:26px}
+  .form-row-half{grid-template-columns:1fr}
+
+  /* Footer */
+  .footer-main{grid-template-columns:1fr 1fr;gap:28px;padding:36px 20px 28px}
+  .footer-brand{grid-column:1/-1}
+  .footer-bottom{padding:14px 20px;flex-direction:column;align-items:flex-start;gap:8px}
+}
+
+/* ── Mobile (≤480px) ── */
+@media(max-width:480px){
+  nav{padding:14px 16px}
+  .logo-text{font-size:18px}
+
+  .hero-img{height:210px}
+  .hero-text{padding:28px 16px}
+  .hero-title{font-size:26px}
+  .hero-eyebrow{font-size:10px}
+
+  .section{padding:28px 16px}
+  .section-title{font-size:22px}
+  .product-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .product-info{padding:12px}
+  .product-price{font-size:15px}
+  .product-name{font-size:13px}
+  .filter-btn{padding:7px 14px;font-size:12px}
+
+  .features{padding:24px 16px}
+  .features-grid{grid-template-columns:1fr;gap:16px}
+
+  .contact-section{padding:32px 16px}
+  .contact-title{font-size:22px}
+  .contact-form{padding:20px 16px}
+
+  .footer-main{grid-template-columns:1fr;gap:24px;padding:28px 16px 20px}
+  .footer-brand{grid-column:auto}
+  .footer-bottom{padding:12px 16px}
+  .footer-bottom-links{gap:16px}
+
+  .toast{bottom:16px;right:16px;left:16px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 9h18M3 15h18M7 9V5a2 2 0 014 0v4M13 9V5a2 2 0 014 0v4"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">DEKORA</div>
+      <div class="logo-sub">Home &amp; Living</div>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Inicio</a>
+    <a href="#catalogo" class="active">Catálogo</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+
+  <div class="nav-right">
+    <button class="cart-btn" onclick="showToast('Carrito: ' + cartCount + ' producto(s)')">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" onclick="closeMenu();window.scrollTo({top:0,behavior:'smooth'});return false">Inicio</a>
+  <a href="#catalogo" onclick="closeMenu()">Catálogo</a>
+  <a href="#nosotros" onclick="closeMenu()">Nosotros</a>
+  <a href="#contacto" onclick="closeMenu()">Contacto</a>
+</div>
+
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Colección 2026</div>
+    <div class="hero-title">Muebles que<br>transforman<br>tu hogar</div>
+    <div class="hero-desc">Diseños modernos, cómodos y de alta calidad para cada espacio de tu vida.</div>
+    <button class="hero-cta" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+      Ver catálogo
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80&fit=crop" alt="Sala moderna DEKORA"/>
+  </div>
+</div>
+
+<div class="section" id="catalogo">
+  <div class="section-header">
+    <div class="section-title">Nuestro catálogo</div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('todos',this)">Todos</button>
+      <button class="filter-btn" onclick="filterProducts('salas',this)">Salas</button>
+      <button class="filter-btn" onclick="filterProducts('comedores',this)">Comedores</button>
+      <button class="filter-btn" onclick="filterProducts('dormitorios',this)">Dormitorios</button>
+      <button class="filter-btn" onclick="filterProducts('oficina',this)">Oficina</button>
+    </div>
+  </div>
+  <div class="product-grid" id="grid">
+
+    <div class="product-card" data-cat="salas">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80&fit=crop&crop=center" alt="Sofá Moderno 3 Puestos"/>
+        <div class="product-tag new">Nuevo</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Salas</div>
+        <div class="product-name">Sofá Moderno 3 Puestos</div>
+        <div class="product-price">RD$ 28,500 <span>/ unidad</span></div>
+        <div class="product-actions">
+          <button class="btn-detail">Ver detalles</button>
+          <button class="btn-cart" onclick="addToCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="comedores">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=600&q=80&fit=crop&crop=center" alt="Comedor 4 Sillas"/>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Comedores</div>
+        <div class="product-name">Comedor 4 Sillas</div>
+        <div class="product-price">RD$ 24,900 <span>/ set</span></div>
+        <div class="product-actions">
+          <button class="btn-detail">Ver detalles</button>
+          <button class="btn-cart" onclick="addToCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="dormitorios">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=80&fit=crop&crop=center" alt="Cama Queen Size"/>
+        <div class="product-tag new">Nuevo</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Dormitorios</div>
+        <div class="product-name">Cama Queen Size</div>
+        <div class="product-price">RD$ 27,800 <span>/ unidad</span></div>
+        <div class="product-actions">
+          <button class="btn-detail">Ver detalles</button>
+          <button class="btn-cart" onclick="addToCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="oficina">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1688578735427-994ecdea3ea4?q=80&w=687&auto=format&fit=crop" alt="Silla Ergonómica"/>
+        <div class="product-tag">Popular</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Oficina</div>
+        <div class="product-name">Silla Ergonómica</div>
+        <div class="product-price">RD$ 12,500 <span>/ unidad</span></div>
+        <div class="product-actions">
+          <button class="btn-detail">Ver detalles</button>
+          <button class="btn-cart" onclick="addToCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="salas">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1601740468950-00fc402e926e?q=80&w=687&auto=format&fit=crop" alt="Mesa de Centro Oval"/>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Salas</div>
+        <div class="product-name">Mesa de Centro Oval</div>
+        <div class="product-price">RD$ 8,900 <span>/ unidad</span></div>
+        <div class="product-actions">
+          <button class="btn-detail">Ver detalles</button>
+          <button class="btn-cart" onclick="addToCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="dormitorios">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?q=80&w=687&auto=format&fit=crop" alt="Armario 2 Puertas"/>
+        <div class="product-tag new">Nuevo</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Dormitorios</div>
+        <div class="product-name">Armario 2 Puertas</div>
+        <div class="product-price">RD$ 19,500 <span>/ unidad</span></div>
+        <div class="product-actions">
+          <button class="btn-detail">Ver detalles</button>
+          <button class="btn-cart" onclick="addToCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="comedores">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1604578762246-41134e37f9cc?w=600&q=80&fit=crop&crop=center" alt="Mesa Rectangular 6 Puestos"/>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Comedores</div>
+        <div class="product-name">Mesa Rectangular 6 Puestos</div>
+        <div class="product-price">RD$ 18,200 <span>/ unidad</span></div>
+        <div class="product-actions">
+          <button class="btn-detail">Ver detalles</button>
+          <button class="btn-cart" onclick="addToCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="oficina">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=600&q=80&fit=crop&crop=center" alt="Escritorio Ejecutivo"/>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Oficina</div>
+        <div class="product-name">Escritorio Ejecutivo</div>
+        <div class="product-price">RD$ 15,800 <span>/ unidad</span></div>
+        <div class="product-actions">
+          <button class="btn-detail">Ver detalles</button>
+          <button class="btn-cart" onclick="addToCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="features" id="nosotros">
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8zM1 16s.5 2 2 2h19M8 19v2M18 19v2"/></svg></div>
+      <div><div class="feature-title">Envíos a todo el país</div><div class="feature-desc">Rápidos y seguros a toda la República Dominicana</div></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="feature-title">Garantía de calidad</div><div class="feature-desc">Muebles de alta calidad con garantía de 1 año</div></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+      <div><div class="feature-title">Pagos seguros</div><div class="feature-desc">Tarjeta, transferencia y pago contra entrega</div></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.9v2z"/></svg></div>
+      <div><div class="feature-title">Soporte al cliente</div><div class="feature-desc">Disponibles de lunes a sábado, 8am–7pm</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-section" id="contacto">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-label">Contáctanos</div>
+      <div class="contact-title">¿Tienes alguna<br>pregunta? Con gusto<br>te ayudamos.</div>
+      <div class="contact-desc">Visítanos, escríbenos o llámanos. Nuestro equipo está listo para ayudarte a encontrar el mueble perfecto para tu hogar.</div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="contact-detail-label">Dirección</div><div class="contact-detail-value">Av. Winston Churchill 18, Santo Domingo</div></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.9v2z"/></svg></div>
+        <div><div class="contact-detail-label">Teléfono</div><div class="contact-detail-value">+1 (809) 555-0192</div></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="contact-detail-label">Correo</div><div class="contact-detail-value">info@dekora.com.do</div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row-half">
+        <div class="form-row"><label>Nombre</label><input type="text" placeholder="Tu nombre"/></div>
+        <div class="form-row"><label>Apellido</label><input type="text" placeholder="Tu apellido"/></div>
+      </div>
+      <div class="form-row"><label>Correo electrónico</label><input type="email" placeholder="tucorreo@email.com"/></div>
+      <div class="form-row">
+        <label>Tema</label>
+        <select>
+          <option value="">Selecciona un tema</option>
+          <option>Consulta sobre producto</option>
+          <option>Estado de mi pedido</option>
+          <option>Garantía o devolución</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Mensaje</label><textarea placeholder="Escribe tu mensaje aquí..."></textarea></div>
+      <button class="btn-submit" onclick="showToast('¡Mensaje enviado! Te contactaremos pronto.')">Enviar mensaje</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo-text">DEKORA</div>
+      <div class="footer-logo-sub">Home &amp; Living</div>
+      <p>Transformamos espacios con muebles de alta calidad, diseño moderno y precios accesibles para toda la familia dominicana.</p>
+      <div class="footer-social">
+        <div class="social-btn"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+        <div class="social-btn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div class="social-btn"><svg viewBox="0 0 24 24"><path d="M21 2H3v16l4-4h14V2zM9 10H7V8h2v2zm4 0h-2V8h2v2zm4 0h-2V8h2v2z"/></svg></div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Catálogo</h4>
+      <ul>
+        <li><a href="#catalogo">Salas</a></li>
+        <li><a href="#catalogo">Comedores</a></li>
+        <li><a href="#catalogo">Dormitorios</a></li>
+        <li><a href="#catalogo">Oficina</a></li>
+        <li><a href="#catalogo">Novedades</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#">Trabaja con nosotros</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Política de envíos</a></li>
+        <li><a href="#">Devoluciones</a></li>
+        <li><a href="#">Garantía</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 DEKORA Home &amp; Living. Todos los derechos reservados.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacidad</a>
+      <a href="#">Términos</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+let cartCount=0,toastTimer;
+function addToCart(){cartCount++;document.getElementById('cart-badge').textContent=cartCount;showToast('¡Agregado al carrito!')}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards=document.querySelectorAll('.product-card');
+  cards.forEach(c=>{c.style.display=(cat==='todos'||c.dataset.cat===cat)?'':'none'});
+}
+function toggleMenu(){
+  const h=document.getElementById('hamburger');
+  const m=document.getElementById('mobile-menu');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+// Close mobile menu on outside click
+document.addEventListener('click',function(e){
+  const nav=document.querySelector('nav');
+  const menu=document.getElementById('mobile-menu');
+  if(menu.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target)){closeMenu()}
+});
+</script>
+</body>
+</html>
